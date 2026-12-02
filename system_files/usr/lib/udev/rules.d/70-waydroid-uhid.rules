@@ -1,0 +1,8 @@
+# /dev/uhid for Android in Waydroid, e.g. scrcpy's --gamepad=uhid.
+# 3011 is Android's uhid group, which its shell user belongs to. Waydroid
+# shares IDs with the host, so the number is what Android checks. udev only
+# accepts it because sysusers.d/waydroid-uhid.conf creates the host group.
+# Ordered before Bazzite's 71-logi-ffb-uhid.rules: where that rule exists, its
+# MODE="0666" wins and the group stays 3011.
+# See openspec/changes/archive/*-waydroid-uhid (design D2).
+KERNEL=="uhid", SUBSYSTEM=="misc", GROUP="3011", MODE="0660"
