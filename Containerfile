@@ -4,7 +4,7 @@ COPY build_files /
 COPY system_files /system_files
 
 # Base Image
-FROM ghcr.io/ublue-os/bazzite-gnome:stable-45.20261125@sha256:9e8d16962d66f1e1c09bec365e69f3f83e72762539cc028335f8970f519c10ad
+FROM ghcr.io/ublue-os/bazzite-gnome:stable-45.20261203@sha256:4c63d11b5780fff86a8a2850b47bb185599329da655b0e1ef10c61bc48c421c2
 
 ### [IM]MUTABLE /opt
 ## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
