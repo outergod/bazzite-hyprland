@@ -6,7 +6,7 @@ Android games in Waydroid get the Steam Controller through scrcpy's `--gamepad=u
 
 - The image loads the `uhid` module at boot.
 - The image's own udev rule gives `/dev/uhid` to GID 3011 (Android's `uhid` group) with mode `0660`, so Waydroid's Android can use it whether or not another package's rule grants more. The image creates a host group with GID 3011 (`android-uhid`) so udev accepts that GID.
-- Bazzite's existing `71-logi-ffb-uhid.rules` (mode `0666`, from `logitech-trueforce`) keeps working and still decides the mode when it's present.
+- Bazzite's existing `71-logi-ffb-uhid.rules` (mode `0666`, from `logitech-trueforce`) keeps working and still decides the mode when it's present. (Bazzite 45.20261125 dropped that package, so the node is now `0660`.)
 - Once a host runs the new image, the hand-made `/etc/modules-load.d/uhid.conf` is removed.
 
 Non-goals:
